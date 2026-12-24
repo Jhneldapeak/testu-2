@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry christmas babyyy</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      /* Deeper, warmer starry night vignette for a snug feel */
+      background: radial-gradient(circle at center, #233142 0%, #111622 65%, #090a0f 100%);
+      color: #ffffff;
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 35px 15px 15px 15px;
+      position: relative;
+    }
+
+    /* Twinkling Stars */
+    .stars {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 50px 80px, #ffe5ec, transparent),
+        radial-gradient(1.5px 1.5px at 90px 40px, #ffffff, transparent),
+        radial-gradient(2px 2px at 160px 120px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 230px 80px, #ffb3c6, transparent),
+        radial-gradient(2px 2px at 300px 150px, #ffffff, transparent);
+      background-size: 320px 180px;
+      opacity: 0.75;
+      animation: twinkle 4s infinite alternate;
+      z-index: 0;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.95; }
+    }
+
+    /* White & Light Pink Hanging Fairy Lights */
+    .wire {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 14px;
+      border-bottom: 2px solid rgba(255, 228, 236, 0.25);
+      border-radius: 50%;
+      z-index: 9;
+    }
+    .fairy-lights {
+      position: fixed;
+      top: -10px; left: 0; width: 100%;
+      display: flex;
+      justify-content: space-around;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .bulb {
+      width: 12px; height: 19px;
+      border-radius: 50%;
+      margin-top: 12px;
+      animation: glow 1.6s infinite alternate;
+    }
+    .bulb:nth-child(odd) {
+      background: #fff9fb;
+      box-shadow: 0 0 12px #ffffff, 0 0 22px #fff0f5;
+      animation-delay: 0s;
+    }
+    .bulb:nth-child(even) {
+      background: #ffb3c6;
+      box-shadow: 0 0 12px #ffb3c6, 0 0 24px #ff8fab;
+      animation-delay: 0.8s;
+    }
+    @keyframes glow {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* Compact, Snug Main Wrapper */
+    .cozy-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.4rem;
+      letter-spacing: 1.5px;
+      text-shadow: 0 4px 16px rgba(255, 179, 198, 0.45);
+    }
+
+    /* Tightly Grouped Photo Cards */
+    .stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .cards-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .photo-card {
+      background: #ffffff;
+      padding: 9px 9px 20px 9px;
+      border-radius: 14px;
+      width: 155px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    /* Slight scrapbook tilt so they feel personal and cozy */
+    .photo-card:nth-child(1) { transform: rotate(-2deg); }
+    .photo-card:nth-child(2) { transform: rotate(1.5deg); }
+    .photo-card:nth-child(3) { transform: rotate(-1.5deg); }
+    .photo-card:nth-child(4) { transform: rotate(2deg); }
+
+    .photo-card:hover {
+      transform: translateY(-8px) scale(1.04) rotate(0deg);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 9px;
+      display: block;
+      background: #f0f0f0;
+    }
+    .photo-card.hidden {
+      display: none;
+    }
+    .photo-card.active {
+      transform: scale(1.06) rotate(-2deg);
+      cursor: default;
+    }
+
+    /* Sliding Letter Box */
+    .letter-box {
+      display: none;
+      background: rgba(255, 255, 255, 0.96);
+      color: #1b2735;
+      padding: 22px 25px;
+      border-radius: 18px;
+      max-width: 390px;
+      text-align: left;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      animation: slideIn 0.45s ease forwards;
+    }
+    .letter-box.show {
+      display: block;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .letter-box h2 {
+      font-family: 'Fredoka One', cursive;
+      color: #ff758f;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+    .letter-box p {
+      line-height: 1.55;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+    .back-btn {
+      background: #1b2735;
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .back-btn:hover { background: #ff758f; }
+
+    /* Cozy Bottom Row: Gift Button + Cats & Fireplace right beside each other */
+    .bottom-scene {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 228, 236, 0.12);
+      padding: 14px 26px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-section {
+      text-align: center;
+    }
+    .subtitle {
+      font-style: italic;
+      opacity: 0.85;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .gift-btn {
+      background: rgba(255, 179, 198, 0.22);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 228, 236, 0.45);
+      color: #ffffff;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .gift-btn:hover {
+      background: rgba(255, 179, 198, 0.38);
+      transform: scale(1.05);
+    }
+    .gift-icon {
+      display: inline-block;
+      font-size: 1.7rem;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .gift-icon:hover {
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    /* Cozy Fireplace & Two Cute Cats tucked right into the scene */
+    .cozy-corner {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+    .fire-glow {
+      position: absolute;
+      bottom: 2px;
+      right: 15px;
+      width: 140px;
+      height: 75px;
+      background: radial-gradient(circle, rgba(255, 140, 66, 0.5) 0%, rgba(255, 90, 31, 0) 70%);
+      border-radius: 50%;
+      animation: flickerGlow 1.8s infinite alternate;
+      z-index: -1;
+    }
+    @keyframes flickerGlow {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.08); opacity: 1; }
+    }
+    .flame {
+      transform-origin: 182px 125px;
+      animation: flameDance 0.9s infinite alternate ease-in-out;
+    }
+    @keyframes flameDance {
+      0% { transform: scaleY(0.92) skewX(-3deg); }
+      100% { transform: scaleY(1.08) skewX(3deg); }
+    }
+    .black-cat {
+      transform-origin: 58px 135px;
+      animation: catBob 1.4s infinite alternate ease-in-out;
+    }
+    .orange-cat {
+      transform-origin: 102px 135px;
+      animation: catBob 1.4s infinite alternate-reverse ease-in-out;
+    }
+    .cat-tail {
+      transform-origin: center bottom;
+      animation: tailWag 1.2s infinite alternate ease-in-out;
+    }
+    @keyframes catBob {
+      0% { transform: translateY(0px) rotate(-3deg); }
+      100% { transform: translateY(-4px) rotate(3deg); }
+    }
+    @keyframes tailWag {
+      0% { transform: rotate(-10deg); }
+      100% { transform: rotate(12deg); }
+    }
+
+    /* Modal for Bottom Gift Letter */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(9, 10, 15, 0.85);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-content {
+      background: #fff;
+      color: #1b2735;
+      padding: 30px;
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    }
+    .modal-content h2 {
+      font-family: 'Fredoka One', cursive;
+      color: #ff758f;
+      margin-bottom: 12px;
+    }
+    .modal-content p {
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Stars & White/Pink Fairy Lights -->
+  <div class="stars"></div>
+  <div class="wire"></div>
+  <div class="fairy-lights">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  </div>
+
+  <!-- Compact, Snug Main Container -->
+  <div class="cozy-wrapper">
+    <h1>MERRY CHRISTMAS</h1>
+
+    <div class="stage">
+      <div class="cards-wrapper">
+        <div class="photo-card" onclick="openCard(0)">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='160' height='140'><rect width='100%' height='100%' fill='%23ffccd5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23590d22'>Photo 1</text></svg>" alt="Memory 1">
+        </div>
+        <div class="photo-card" onclick="openCard(1)">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='160' height='140'><rect width='100%' height='100%' fill='%23fff0f3'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23590d22'>Photo 2</text></svg>" alt="Memory 2">
+        </div>
+        <div class="photo-card" onclick="openCard(2)">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='160' height='140'><rect width='100%' height='100%' fill='%23ffe5ec'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23590d22'>Photo 3</text></svg>" alt="Memory 3">
+        </div>
+        <div class="photo-card" onclick="openCard(3)">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='160' height='140'><rect width='100%' height='100%' fill='%23ffc2d1'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23590d22'>Photo 4</text></svg>" alt="Memory 4">
+        </div>
+      </div>
+
+      <!-- Sliding Letter Box -->
+      <div class="letter-box" id="letterBox">
+        <h2 id="letterTitle">Title</h2>
+        <p id="letterText">Message goes here...</p>
+        <button class="back-btn" onclick="resetCards()">← Back to Photos</button>
+      </div>
+    </div>
+
+    <!-- Snug Bottom Card uniting the Gift Button + Cats & Fireplace -->
+    <div class="bottom-scene">
+      <div class="footer-section">
+        <p class="subtitle">Made with love, just for you</p>
+        <button class="gift-btn" onclick="openGiftModal()">Read Letter Again</button><br>
+        <div class="gift-icon" onclick="openGiftModal()">🎁</div>
+      </div>
+
+      <div class="cozy-corner">
+        <div class="fire-glow"></div>
+        <svg width="195" height="122" viewBox="0 0 240 150" xmlns="http://w3.org">
+          <!-- Fireplace -->
+          <rect x="135" y="55" width="95" height="95" rx="6" fill="#6b3e26" />
+          <rect x="128" y="48" width="109" height="12" rx="4" fill="#8c5230" />
+          <path d="M 152 150 L 152 92 A 30 30 0 0 1 212 92 L 212 150 Z" fill="#1e1518" />
+          <rect x="162" y="138" width="40" height="7" rx="3" fill="#4a2511" transform="rotate(-8 182 141)" />
+          <rect x="162" y="138" width="40" height="7" rx="3" fill="#5c2e16" transform="rotate(8 182 141)" />
+          <g class="flame">
+            <path d="M 182 95 C 165 115, 165 138, 182 140 C 199 138, 199 115, 182 95 Z" fill="#ff6b35" />
+            <path d="M 182 108 C 172 120, 172 137, 182 139 C 192 137, 192 120, 182 108 Z" fill="#ffca3a" />
+          </g>
+          <path d="M 135 60 Q 155 72 182 60 Q 208 72 228 60" stroke="#2d6a4f" stroke-width="4" fill="none" />
+          <circle cx="158" cy="66" r="2.5" fill="#ffb3c6" />
+          <circle cx="206" cy="66" r="2.5" fill="#ffffff" />
+
+          <!-- Black Cat -->
+          <g class="black-cat">
+            <path class="cat-tail" d="M 42 135 Q 25 120 32 105" stroke="#22222b" stroke-width="6" stroke-linecap="round" fill="none" />
+            <ellipse cx="58" cy="128" rx="18" ry="20" fill="#22222b" />
+            <circle cx="58" cy="102" r="15" fill="#22222b" />
+            <polygon points="44,96 47,80 56,90" fill="#22222b" />
+            <polygon points="72,96 69,80 60,90" fill="#22222b" />
+            <polygon points="46,94 48,84 54,90" fill="#ffb3c6" />
+            <polygon points="70,94 68,84 62,90" fill="#ffb3c6" />
+            <circle cx="53" cy="101" r="2.2" fill="#ffd166" />
+            <circle cx="63" cy="101" r="2.2" fill="#ffd166" />
+            <ellipse cx="49" cy="105" rx="2.5" ry="1.5" fill="#ff8fab" opacity="0.7" />
+            <ellipse cx="67" cy="105" rx="2.5" ry="1.5" fill="#ff8fab" opacity="0.7" />
+            <ellipse cx="52" cy="145" rx="5" ry="3.5" fill="#2f2f3b" />
+            <ellipse cx="64" cy="145" rx="5" ry="3.5" fill="#2f2f3b" />
+          </g>
+
+          <!-- Orange Cat -->
+          <g class="orange-cat">
+            <path class="cat-tail" d="M 118 135 Q 134 118 126 105" stroke="#f77f00" stroke-width="6" stroke-linecap="round" fill="none" />
+            <ellipse cx="102" cy="128" rx="18" ry="20" fill="#f77f00" />
+            <ellipse cx="102" cy="131" rx="10" ry="13" fill="#fcbf49" />
+            <circle cx="102" cy="102" r="15" fill="#f77f00" />
+            <polygon points="88,96 91,80 100,90" fill="#f77f00" />
+            <polygon points="116,96 113,80 104,90" fill="#f77f00" />
+            <polygon points="90,94 92,84 98,90" fill="#ffb3c6" />
+            <polygon points="114,94 112,84 106,90" fill="#ffb3c6" />
+            <path d="M 94 101 Q 97 98 100 101" stroke="#3d1e00" stroke-width="2" fill="none" stroke-linecap="round" />
+            <path d="M 104 101 Q 107 98 110 101" stroke="#3d1e00" stroke-width="2" fill="none" stroke-linecap="round" />
+            <ellipse cx="93" cy="105" rx="2.5" ry="1.5" fill="#ff8fab" opacity="0.8" />
+            <ellipse cx="111" cy="105" rx="2.5" ry="1.5" fill="#ff8fab" opacity="0.8" />
+            <ellipse cx="96" cy="145" rx="5" ry="3.5" fill="#fcbf49" />
+            <ellipse cx="108" cy="145" rx="5" ry="3.5" fill="#fcbf49" />
+          </g>
+
+          <!-- Floating Heart -->
+          <path d="M 80 78 C 80 75, 76 75, 76 78 C 76 81, 80 84, 80 84 C 80 84, 84 81, 84 78 C 84 75, 80 75, 80 78 Z" fill="#ffb3c6" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Christmas Letter Modal -->
+  <div class="modal-overlay" id="giftModal">
+    <div class="modal-content">
+      <h2>🎄 Merry Christmas! 🎄</h2>
+      <p>Write your main Christmas letter here! You can talk about how grateful you are for them this year, your favorite memories together, and your wishes for the new year.</p>
+      <button class="back-btn" onclick="closeGiftModal()">Close Letter</button>
+    </div>
+  </div>
+
+  <script>
+    const cardLetters = [
+      { title: "Our First Memory ✨", text: "Write your custom note for the first photo here!" },
+      { title: "My Favorite Day 🥰", text: "Write your custom note for the second photo here!" },
+      { title: "Thinking of You ❄️", text: "Write your custom note for the third photo here!" },
+      { title: "To Many More ❤️", text: "Write your custom note for the fourth photo here!" }
+    ];
+
+    const cards = document.querySelectorAll('.photo-card');
+    const letterBox = document.getElementById('letterBox');
+    const letterTitle = document.getElementById('letterTitle');
+    const letterText = document.getElementById('letterText');
+    const giftModal = document.getElementById('giftModal');
+
+    function openCard(index) {
+      cards.forEach((card, i) => {
+        if (i === index) {
+          card.classList.add('active');
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('active');
+        }
+      });
+
+      letterTitle.textContent = cardLetters[index].title;
+      letterText.textContent = cardLetters[index].text;
+      letterBox.classList.add('show');
+    }
+
+    function resetCards() {
+      cards.forEach(card => card.classList.remove('hidden', 'active'));
+      letterBox.classList.remove('show');
+    }
+
+    function openGiftModal() {
+      giftModal.classList.add('open');
+    }
+
+    function closeGiftModal() {
+      giftModal.classList.remove('open');
+    }
+  </script>
+</body>
+</html>
+
