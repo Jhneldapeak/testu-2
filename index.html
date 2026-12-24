@@ -9,7 +9,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      /* Deeper, warmer starry night vignette for a snug feel */
       background: radial-gradient(circle at center, #233142 0%, #111622 65%, #090a0f 100%);
       color: #ffffff;
       font-family: 'Quicksand', sans-serif;
@@ -101,7 +100,7 @@
       text-shadow: 0 4px 16px rgba(255, 179, 198, 0.45);
     }
 
-    /* Tightly Grouped Photo Cards */
+    /* Tightly Grouped Photo Cards (3 Cards) */
     .stage {
       display: flex;
       justify-content: center;
@@ -114,30 +113,28 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
       flex-wrap: wrap;
     }
     .photo-card {
       background: #ffffff;
       padding: 9px 9px 20px 9px;
       border-radius: 14px;
-      width: 155px;
+      width: 165px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
       cursor: pointer;
       transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-    /* Slight scrapbook tilt so they feel personal and cozy */
-    .photo-card:nth-child(1) { transform: rotate(-2deg); }
-    .photo-card:nth-child(2) { transform: rotate(1.5deg); }
-    .photo-card:nth-child(3) { transform: rotate(-1.5deg); }
-    .photo-card:nth-child(4) { transform: rotate(2deg); }
+    .photo-card:nth-child(1) { transform: rotate(-2.5deg); }
+    .photo-card:nth-child(2) { transform: rotate(1deg); }
+    .photo-card:nth-child(3) { transform: rotate(2.5deg); }
 
     .photo-card:hover {
       transform: translateY(-8px) scale(1.04) rotate(0deg);
     }
     .photo-card img {
       width: 100%;
-      height: 135px;
+      height: 145px;
       object-fit: cover;
       border-radius: 9px;
       display: block;
@@ -195,7 +192,7 @@
     }
     .back-btn:hover { background: #ff758f; }
 
-    /* Cozy Bottom Row: Gift Button + Cats & Fireplace right beside each other */
+    /* Cozy Bottom Row: Gift Button + Couple on Couch Facing Fireplace */
     .bottom-scene {
       display: flex;
       align-items: center;
@@ -247,7 +244,7 @@
       transform: scale(1.2) rotate(10deg);
     }
 
-    /* Cozy Fireplace & Two Cute Cats tucked right into the scene */
+    /* Cozy Fireplace & Couple on Couch */
     .cozy-corner {
       position: relative;
       display: flex;
@@ -256,11 +253,11 @@
     }
     .fire-glow {
       position: absolute;
-      bottom: 2px;
-      right: 15px;
-      width: 140px;
-      height: 75px;
-      background: radial-gradient(circle, rgba(255, 140, 66, 0.5) 0%, rgba(255, 90, 31, 0) 70%);
+      top: 18px;
+      right: 12px;
+      width: 145px;
+      height: 85px;
+      background: radial-gradient(circle, rgba(255, 140, 66, 0.52) 0%, rgba(255, 90, 31, 0) 70%);
       border-radius: 50%;
       animation: flickerGlow 1.8s infinite alternate;
       z-index: -1;
@@ -270,32 +267,27 @@
       100% { transform: scale(1.08); opacity: 1; }
     }
     .flame {
-      transform-origin: 182px 125px;
+      transform-origin: 185px 105px;
       animation: flameDance 0.9s infinite alternate ease-in-out;
     }
     @keyframes flameDance {
       0% { transform: scaleY(0.92) skewX(-3deg); }
       100% { transform: scaleY(1.08) skewX(3deg); }
     }
-    .black-cat {
-      transform-origin: 58px 135px;
-      animation: catBob 1.4s infinite alternate ease-in-out;
+    .couple-sway {
+      transform-origin: 95px 135px;
+      animation: gentleSway 3.2s infinite alternate ease-in-out;
     }
-    .orange-cat {
-      transform-origin: 102px 135px;
-      animation: catBob 1.4s infinite alternate-reverse ease-in-out;
+    @keyframes gentleSway {
+      0% { transform: rotate(-0.6deg); }
+      100% { transform: rotate(0.6deg); }
     }
-    .cat-tail {
-      transform-origin: center bottom;
-      animation: tailWag 1.2s infinite alternate ease-in-out;
+    .floating-heart {
+      animation: heartFloat 2.4s infinite alternate ease-in-out;
     }
-    @keyframes catBob {
-      0% { transform: translateY(0px) rotate(-3deg); }
-      100% { transform: translateY(-4px) rotate(3deg); }
-    }
-    @keyframes tailWag {
-      0% { transform: rotate(-10deg); }
-      100% { transform: rotate(12deg); }
+    @keyframes heartFloat {
+      0% { transform: translateY(0px) scale(0.95); opacity: 0.75; }
+      100% { transform: translateY(-4px) scale(1.1); opacity: 1; }
     }
 
     /* Modal for Bottom Gift Letter */
@@ -350,16 +342,13 @@
     <div class="stage">
       <div class="cards-wrapper">
         <div class="photo-card" onclick="openCard(0)">
-          <img src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='160' height='140'><rect width='100%' height='100%' fill='%23ffccd5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23590d22'>Photo 1</text></svg>" alt="Memory 1">
+          <img src="jpg-1.webp" alt="Memory 1">
         </div>
         <div class="photo-card" onclick="openCard(1)">
-          <img src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='160' height='140'><rect width='100%' height='100%' fill='%23fff0f3'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23590d22'>Photo 2</text></svg>" alt="Memory 2">
+          <img src="jpg-2.webp" alt="Memory 2">
         </div>
         <div class="photo-card" onclick="openCard(2)">
-          <img src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='160' height='140'><rect width='100%' height='100%' fill='%23ffe5ec'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23590d22'>Photo 3</text></svg>" alt="Memory 3">
-        </div>
-        <div class="photo-card" onclick="openCard(3)">
-          <img src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='160' height='140'><rect width='100%' height='100%' fill='%23ffc2d1'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23590d22'>Photo 4</text></svg>" alt="Memory 4">
+          <img src="jpg-3.webp" alt="Memory 3">
         </div>
       </div>
 
@@ -371,7 +360,7 @@
       </div>
     </div>
 
-    <!-- Snug Bottom Card uniting the Gift Button + Cats & Fireplace -->
+    <!-- Snug Bottom Card uniting the Gift Button + Couple on Couch Facing Fireplace -->
     <div class="bottom-scene">
       <div class="footer-section">
         <p class="subtitle">Made with love, just for you</p>
@@ -381,58 +370,82 @@
 
       <div class="cozy-corner">
         <div class="fire-glow"></div>
-        <svg width="195" height="122" viewBox="0 0 240 150" xmlns="http://w3.org">
+        <svg width="235" height="145" viewBox="0 0 250 155" xmlns="http://w3.org">
+          <!-- Soft Warm Rug Under Couch & Hearth -->
+          <ellipse cx="128" cy="142" rx="108" ry="11" fill="rgba(255, 228, 236, 0.08)" />
+
           <!-- Fireplace -->
-          <rect x="135" y="55" width="95" height="95" rx="6" fill="#6b3e26" />
-          <rect x="128" y="48" width="109" height="12" rx="4" fill="#8c5230" />
-          <path d="M 152 150 L 152 92 A 30 30 0 0 1 212 92 L 212 150 Z" fill="#1e1518" />
-          <rect x="162" y="138" width="40" height="7" rx="3" fill="#4a2511" transform="rotate(-8 182 141)" />
-          <rect x="162" y="138" width="40" height="7" rx="3" fill="#5c2e16" transform="rotate(8 182 141)" />
-          <g class="flame">
-            <path d="M 182 95 C 165 115, 165 138, 182 140 C 199 138, 199 115, 182 95 Z" fill="#ff6b35" />
-            <path d="M 182 108 C 172 120, 172 137, 182 139 C 192 137, 192 120, 182 108 Z" fill="#ffca3a" />
-          </g>
-          <path d="M 135 60 Q 155 72 182 60 Q 208 72 228 60" stroke="#2d6a4f" stroke-width="4" fill="none" />
-          <circle cx="158" cy="66" r="2.5" fill="#ffb3c6" />
-          <circle cx="206" cy="66" r="2.5" fill="#ffffff" />
-
-          <!-- Black Cat -->
-          <g class="black-cat">
-            <path class="cat-tail" d="M 42 135 Q 25 120 32 105" stroke="#22222b" stroke-width="6" stroke-linecap="round" fill="none" />
-            <ellipse cx="58" cy="128" rx="18" ry="20" fill="#22222b" />
-            <circle cx="58" cy="102" r="15" fill="#22222b" />
-            <polygon points="44,96 47,80 56,90" fill="#22222b" />
-            <polygon points="72,96 69,80 60,90" fill="#22222b" />
-            <polygon points="46,94 48,84 54,90" fill="#ffb3c6" />
-            <polygon points="70,94 68,84 62,90" fill="#ffb3c6" />
-            <circle cx="53" cy="101" r="2.2" fill="#ffd166" />
-            <circle cx="63" cy="101" r="2.2" fill="#ffd166" />
-            <ellipse cx="49" cy="105" rx="2.5" ry="1.5" fill="#ff8fab" opacity="0.7" />
-            <ellipse cx="67" cy="105" rx="2.5" ry="1.5" fill="#ff8fab" opacity="0.7" />
-            <ellipse cx="52" cy="145" rx="5" ry="3.5" fill="#2f2f3b" />
-            <ellipse cx="64" cy="145" rx="5" ry="3.5" fill="#2f2f3b" />
+          <g>
+            <!-- Chimney / Hearth Body -->
+            <rect x="132" y="26" width="104" height="92" rx="6" fill="#6b3e26" />
+            <!-- Mantelpiece -->
+            <rect x="124" y="19" width="120" height="12" rx="4" fill="#8c5230" />
+            <!-- Firebox Opening -->
+            <path d="M 152 118 L 152 64 A 32 32 0 0 1 216 64 L 216 118 Z" fill="#1e1518" />
+            <!-- Logs -->
+            <rect x="164" y="106" width="40" height="7" rx="3" fill="#4a2511" transform="rotate(-8 184 109)" />
+            <rect x="164" y="106" width="40" height="7" rx="3" fill="#5c2e16" transform="rotate(8 184 109)" />
+            <!-- Animated Flame -->
+            <g class="flame">
+              <path d="M 184 67 C 168 86, 168 107, 184 109 C 200 107, 200 86, 184 67 Z" fill="#ff6b35" />
+              <path d="M 184 79 C 174 91, 174 106, 184 108 C 194 106, 194 91, 184 79 Z" fill="#ffca3a" />
+            </g>
+            <!-- Garland on Mantel -->
+            <path d="M 134 31 Q 158 43 184 31 Q 210 43 234 31" stroke="#2d6a4f" stroke-width="4" fill="none" />
+            <circle cx="158" cy="37" r="2.5" fill="#ffb3c6" />
+            <circle cx="210" cy="37" r="2.5" fill="#ffffff" />
           </g>
 
-          <!-- Orange Cat -->
-          <g class="orange-cat">
-            <path class="cat-tail" d="M 118 135 Q 134 118 126 105" stroke="#f77f00" stroke-width="6" stroke-linecap="round" fill="none" />
-            <ellipse cx="102" cy="128" rx="18" ry="20" fill="#f77f00" />
-            <ellipse cx="102" cy="131" rx="10" ry="13" fill="#fcbf49" />
-            <circle cx="102" cy="102" r="15" fill="#f77f00" />
-            <polygon points="88,96 91,80 100,90" fill="#f77f00" />
-            <polygon points="116,96 113,80 104,90" fill="#f77f00" />
-            <polygon points="90,94 92,84 98,90" fill="#ffb3c6" />
-            <polygon points="114,94 112,84 106,90" fill="#ffb3c6" />
-            <path d="M 94 101 Q 97 98 100 101" stroke="#3d1e00" stroke-width="2" fill="none" stroke-linecap="round" />
-            <path d="M 104 101 Q 107 98 110 101" stroke="#3d1e00" stroke-width="2" fill="none" stroke-linecap="round" />
-            <ellipse cx="93" cy="105" rx="2.5" ry="1.5" fill="#ff8fab" opacity="0.8" />
-            <ellipse cx="111" cy="105" rx="2.5" ry="1.5" fill="#ff8fab" opacity="0.8" />
-            <ellipse cx="96" cy="145" rx="5" ry="3.5" fill="#fcbf49" />
-            <ellipse cx="108" cy="145" rx="5" ry="3.5" fill="#fcbf49" />
-          </g>
+          <!-- Couple & Couch (Foreground Left, Backs to Viewer, Facing Fireplace) -->
+          <g transform="translate(8, 12)">
+            <g class="couple-sway">
+              <!-- Boy (Right side, taller, black slightly fluffy hair, no visible neck) -->
+              <g>
+                <path d="M 82 72
+                         C 80 61, 86 53, 96 53
+                         C 106 53, 112 61, 110 72
+                         C 109 80, 104 86, 96 86
+                         C 88 86, 83 80, 82 72 Z" fill="#18181f" />
+                <!-- Soft Fluffy Crown Wave -->
+                <path d="M 87 58 Q 92 53 96 56 Q 100 53 105 58" stroke="#2a2a36" stroke-width="1.8" fill="none" stroke-linecap="round" />
+              </g>
 
-          <!-- Floating Heart -->
-          <path d="M 80 78 C 80 75, 76 75, 76 78 C 76 81, 80 84, 80 84 C 80 84, 84 81, 84 78 C 84 75, 80 75, 80 78 Z" fill="#ffb3c6" />
+              <!-- Girl (Left side, slightly shorter, medium black hair, resting head on Boy's shoulder) -->
+              <g transform="translate(1, 7) rotate(13 76 92)">
+                <path d="M 56 69
+                         C 54 58, 61 52, 70 52
+                         C 79 52, 86 58, 84 69
+                         C 85 84, 85 96, 82 106
+                         C 74 109, 66 109, 58 106
+                         C 55 96, 55 84, 56 69 Z" fill="#14141a" />
+                <!-- Soft Hair Shine -->
+                <path d="M 62 61 Q 70 58 78 61" stroke="#2c2c38" stroke-width="1.6" fill="none" stroke-linecap="round" />
+              </g>
+
+              <!-- Cozy Blanket Pulled Up Snugly Around Both (No Neck Gap) -->
+              <path d="M 46 97
+                       C 57 88, 74 88, 84 89
+                       C 93 81, 107 82, 116 93
+                       L 120 125
+                       L 42 125 Z" fill="#ff8fab" />
+              <!-- Rolled Blanket Collar Along Top Edge -->
+              <path d="M 46 98 C 64 92, 77 94, 84 90 C 93 92, 104 87, 116 94" stroke="#ffe5ec" stroke-width="3" fill="none" stroke-linecap="round" />
+              <!-- Gentle Drape Folds -->
+              <path d="M 78 91 Q 83 108 81 125" stroke="#fb6f92" stroke-width="1.8" fill="none" />
+              <path d="M 94 87 Q 91 107 93 125" stroke="#fb6f92" stroke-width="1.8" fill="none" />
+            </g>
+
+            <!-- Couch Seen From Behind (Facing the Fireplace) -->
+            <rect x="22" y="92" width="16" height="42" rx="7" fill="#4a5568" />
+            <rect x="124" y="92" width="16" height="42" rx="7" fill="#4a5568" />
+            <rect x="32" y="100" width="98" height="34" rx="8" fill="#5a677d" />
+            <line x1="81" y1="102" x2="81" y2="132" stroke="#4a5568" stroke-width="2" />
+            <rect x="27" y="132" width="6" height="6" rx="2" fill="#2d3748" />
+            <rect x="129" y="132" width="6" height="6" rx="2" fill="#2d3748" />
+
+            <!-- Floating Heart Above Them -->
+            <path class="floating-heart" d="M 84 36 C 84 32.5, 79.5 32.5, 79.5 36 C 79.5 39.5, 84 43, 84 43 C 84 43, 88.5 39.5, 88.5 36 C 88.5 32.5, 84 32.5, 84 36 Z" fill="#ffb3c6" />
+          </g>
         </svg>
       </div>
     </div>
@@ -451,8 +464,7 @@
     const cardLetters = [
       { title: "Our First Memory ✨", text: "Write your custom note for the first photo here!" },
       { title: "My Favorite Day 🥰", text: "Write your custom note for the second photo here!" },
-      { title: "Thinking of You ❄️", text: "Write your custom note for the third photo here!" },
-      { title: "To Many More ❤️", text: "Write your custom note for the fourth photo here!" }
+      { title: "To Many More ❤️", text: "Write your custom note for the third photo here!" }
     ];
 
     const cards = document.querySelectorAll('.photo-card');
@@ -492,4 +504,3 @@
   </script>
 </body>
 </html>
-
